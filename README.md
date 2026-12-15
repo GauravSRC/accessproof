@@ -34,3 +34,13 @@ An empty detection does **not** establish a clear route. This assistant cannot c
 The test is whether combining repeat views, actionable retake guidance and short-term grouping improves the records another person can use. Compare ordinary photographs and a checklist, a fixed-rate detector and guided capture across **8 proposed checkpoints and 80 clips**. Measure review time, duplicate findings and phone resource use alongside detection quality. These are plans, not results.
 
 [Study design](docs/EVALUATION_PLAN.md) · [Prior work and source limits](docs/RESEARCH_LEDGER.md) · [Architecture](docs/ARCHITECTURE.md) · [Illustration sources](docs/ASSET_PROVENANCE.md) · [Delivery ledger](docs/DELIVERY_PLAN.md)
+
+## Run the prototype
+
+| Component | Starting point |
+|---|---|
+| [Native Android](apps/android/README.md) | In `apps/android` with JDK 21 and Android SDK 35 run `.\gradlew.bat assembleDebug testDebugUnitTest`. The app packages EfficientDet-Lite0 INT8 and LiteRT for CPU inference. The debug APK is in `app/build/outputs/apk/debug/`. |
+| [Public site](apps/web/README.md) | In `apps/web` with Node 22 run `npm ci` then `npm run dev`. Open [localhost:3000](http://localhost:3000/). The illustrated walkthrough and downloads work without credentials. |
+| [Optional team service](supabase/README.md) | In `supabase/tests` run `npm ci` then `npm test` for isolated PostgreSQL policies. The separate `/review` client requires a configured Supabase project and an authorised account. |
+
+Use [the three-minute demo](docs/DEMO_SCRIPT.md) to walk through a staged inspection. Keep field images, credentials and personal details out of the repository.

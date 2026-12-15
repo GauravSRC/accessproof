@@ -1,0 +1,69 @@
+name: Verify Android
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/android/**', '.github/workflows/android.yml']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare checksum-pinned public example for the test APK only
+        working-directory: apps/android
+        run: |
+          mkdir -p app/src/androidTest/assets
+          file=app/src/androidTest/assets/bicycle-example.jpg
+          curl --fail --location --retry 3 -o "$file" https://raw.githubusercontent.com/pjreddie/darknet/master/data/dog.jpg
+          echo "5a9522051c3cec2bbd2f6323fccba32e8fbf3ddcc2b3e2fd46b04c720bc6f866  $file" | sha256sum --check -
+      - name: Build debug APK and run JVM tests
+        working-directory: apps/android
+        run: ./gradlew --stacktrace assembleDebug testDebugUnitTest assembleDebugAndroidTest
+      - name: Allow the runner to use hardware virtualisation
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Android launch, offline evidence and inference
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          working-directory: apps/android
+          script: ./gradlew --stacktrace connectedDebugAndroidTest
+      - name: Verify instrumentation coverage
+        working-directory: apps/android
+        run: |
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as xml
+          tests = []
+          for report in pathlib.Path("app/build/outputs/androidTest-results").rglob("TEST-*.xml"):
+              for test in xml.parse(report).iter("testcase"):
+                  assert test.find("skipped") is None, test.attrib
+                  tests.append(test.get("name"))
+          print("Passed on the emulator:", tests)
+          assert len(set(tests)) >= 6
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-test-reports
+          path: |
+            apps/android/app/build/reports/tests/
+            apps/android/app/build/reports/androidTests/
+          retention-days: 5

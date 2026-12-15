@@ -12,3 +12,13 @@
 ## Limits and data minimisation
 
 Frame empty approaches with permission. Avoid faces, nameplates, screens and personal information. Use staged objects away from active routes. Keep the handset locked and avoid shared devices. Clear pilot data on the agreed retention schedule. A campus rollout requires consent, deletion, role offboarding and incident procedures. No navigation, compliance decision or automatic work order follows from a box.
+
+## Implementation map
+
+![Local capture and optional private review](assets/architecture.svg)
+
+The [Android notes](../apps/android/README.md) describe the precise transforms and provisional thresholds. The back camera feeds a latest-frame RGBA analyser. The app draws that same upright buffer for preview so the detector and saved evidence share geometry. Preview updates continue while the detector worker is busy. This trades a full-resolution viewfinder for simpler geometry and makes preview throughput sensitive to bitmap conversion. A scan accepts five suitable observations. The retained frame maximises in-region candidate count, with ties resolved by recency. Detections visible only in other frames may be missed.
+
+The detector uses LiteRT CPU directly so that the application controls the full-frame resize, metadata-based anchor decode and class-specific suppression. Its confidence, motion and sharpness thresholds require tuning. The scheduling chart in the proposal is hypothetical. The implemented scheduler uses a minimum inference interval, a single in-flight call and a quality gate.
+
+Room owns immutable visits and references. A separate SQLite outbox persists the selected workspace and submitter across process death. The [database contract](../supabase/README.md) treats repeated reservations as the same operation only when the full payload agrees. Images are re-downloaded and checked before the phone finalises a record. The [review client](../apps/web/README.md) separately verifies the completed record's two images before displaying them. Authentication sessions are transient. Recovery requires explicit sign-in and retry.
