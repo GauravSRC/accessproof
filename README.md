@@ -6,6 +6,8 @@ iQOO Builders Cup · India Edition · Open Innovation
 
 Team **outlier** · Gaurav Singh, lead · IIT (BHU) Varanasi
 
+[Try the public walkthrough](https://accessproof-dun.vercel.app) · [Team review](https://accessproof-dun.vercel.app/review) · [Free service limits](docs/FREE_TIER.md)
+
 [Read the proposal (PDF)](docs/AccessProof_Proposal.pdf) · [Editable Word document](docs/AccessProof_Proposal.docx) · [Read on GitHub](docs/IDEA.md) · [Round 1 copy](docs/ROUND1_SUBMISSION.md)
 
 ![Illustration of the same approach on two visits, with a chair appearing in the inspection area](docs/assets/cover.png)

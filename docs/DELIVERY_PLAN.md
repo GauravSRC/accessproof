@@ -13,7 +13,8 @@ Assessed 15 December 2026. Clean main at 0f0a730 matched origin (https://github.
 | 8 | 3d57be4 published and remote SHA verified. Native capture, review, optional sync, demo and CI. [Android 15](https://github.com/GauravSRC/accessproof/actions/runs/49494405301) passed JVM tests and six non-skipped device tests on a virtual phone |
 | 9 | 4c45f32 published and remote SHA verified. [First offline journey](https://github.com/GauravSRC/accessproof/actions/runs/49495487337) registered a checkpoint but timed out back at alignment before review. Six other tests passed. The exact interruption was not logged |
 | 10 | bdb8bf1 published and remote SHA verified. Fixed camera input, additional diagnostics, unchanged production quality thresholds. All [seven Android tests](https://github.com/GauravSRC/accessproof/actions/runs/49496659105) and the [web, database and document checks](https://github.com/GauravSRC/accessproof/actions/runs/49496659177) passed |
-| 11 | Final verification and deployment handoff. Published as the commit containing this ledger on main. See the [history](https://github.com/GauravSRC/accessproof/commits/main/) and [verification scope](DEPLOYMENT_STATUS.md) |
-| 12–15 | Unused correction capacity |
+| 11 | 6bb2777 published and verified. Initial handoff, device and provider instructions |
+| 12 | Published website on Vercel Hobby. Verified anonymous production downloads, responsive browser checks and review route before adding the live link |
+| 13–15 | Reserved for hosted integration, corrections and handoff |
 
-**11 total including both bootstrap commits.** Every new commit was pushed individually. No history rewrite or merge. The [remaining actions](MANUAL_STEPS.md) separate the competition form from optional services and physical-device checks.
+**12 total including both bootstrap commits.** Each new commit is pushed individually. No history rewrite or merge. The [remaining actions](MANUAL_STEPS.md) separate the competition form from optional services and physical-device checks.

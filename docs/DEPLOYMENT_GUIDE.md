@@ -10,6 +10,8 @@ The PowerShell commands below assume `C:\Users\HP\Desktop\accessproof`. Use Node
 
 ## Public web app
 
+The existing [Vercel Hobby site](https://accessproof-dun.vercel.app) is connected to main. Use that project for subsequent deployments. The public site and [review console](https://accessproof-dun.vercel.app/review) share the same origin. Do not create a second project. See [free service limits](FREE_TIER.md).
+
 ```powershell
 Set-Location C:\Users\HP\Desktop\accessproof
 Push-Location apps\web

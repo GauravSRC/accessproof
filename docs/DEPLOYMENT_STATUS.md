@@ -4,7 +4,8 @@
 
 - [Public repository](https://github.com/GauravSRC/accessproof) on main. Anonymous requests to the README and [PDF](https://raw.githubusercontent.com/GauravSRC/accessproof/main/docs/AccessProof_Proposal.pdf) and [DOCX](https://raw.githubusercontent.com/GauravSRC/accessproof/main/docs/AccessProof_Proposal.docx) downloads succeeded. Both responses matched the local originals byte for byte. The [competition copy](ROUND1_SUBMISSION.md) is ready for the team. No submission was made.
 - The Windows debug APK is at `apps/android/app/build/outputs/apk/debug/app-debug.apk` on the build machine. It is intentionally untracked. The application ID is `org.accessproof.mobile`. The default build has no Supabase credentials. Android SDK 35 was prepared under `%TEMP%\accessproofAndroid\sdk` with an ignored local.properties. The device list was empty.
-- **No live Vercel URL or hosted Supabase workspace.** No authenticated project-specific provider configuration was available. No paid infrastructure was provisioned. GitHub is the public Round 1 link. See the [deployment guide](DEPLOYMENT_GUIDE.md) and [ordered remaining actions](MANUAL_STEPS.md).
+- [Live presentation](https://accessproof-dun.vercel.app) and [review route](https://accessproof-dun.vercel.app/review) on **Vercel Hobby**. Verified the owner team's plan via the authenticated API and the project's GitHub source, main branch, build settings and production alias. The initial deployment of 6bb2777 passed anonymous HTTPS and Chromium tests without cloud settings, including both byte-matching proposal downloads, all three walkthrough states, six viewport widths, keyboard navigation, axe scans and browser error checks.
+- Supabase integration is pending separate hosted verification. No paid infrastructure was provisioned. See [free limits](FREE_TIER.md), [deployment guide](DEPLOYMENT_GUIDE.md) and [remaining actions](MANUAL_STEPS.md).
 
 ## Checks and their scope
 

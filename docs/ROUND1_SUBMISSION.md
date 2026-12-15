@@ -22,4 +22,8 @@ AccessProof assists human inspection. It does not certify accessibility, measure
 
 https://github.com/GauravSRC/accessproof
 
-Leave the optional live/demo field empty until a deployment or recording is public and verified. Submit by **15 December 2026, 23:59 IST** via [Reskilll](https://iqoobuilderscup.reskilll.com/). The team submits the form.
+## Optional live link
+
+https://accessproof-dun.vercel.app
+
+This anonymous presentation includes a synthetic walkthrough and downloadable proposal. The Android application runs the detector. Submit by **15 December 2026, 23:59 IST** via [Reskilll](https://iqoobuilderscup.reskilll.com/). The team submits the form.

@@ -23,7 +23,7 @@ The browser check starts the production build on loopback port 32417. It exercis
 
 ## Vercel
 
-Import [GauravSRC/accessproof](https://github.com/GauravSRC/accessproof), use Root Directory `apps/web`, enable **Include source files outside of the Root Directory in the Build Step**, select Next.js and Node 22.x, and leave Output Directory at the framework default. [Build settings](https://vercel.com/docs/builds/configure-a-build) are in `vercel.json`. Install with `npm ci` and build with `npm run build`. Redeploy after changes to the proposal if the provider skips monorepo builds outside this root.
+The [live presentation](https://accessproof-dun.vercel.app) and [review route](https://accessproof-dun.vercel.app/review) use Vercel Hobby and [GauravSRC/accessproof](https://github.com/GauravSRC/accessproof) on main. The existing project uses Root Directory `apps/web`, **Include source files outside of the Root Directory in the Build Step**, Next.js, Node 22.x and the framework output default. [Build settings](https://vercel.com/docs/builds/configure-a-build) are in `vercel.json`. Install with `npm ci` and build with `npm run build`. Redeploy after changes to the proposal if the provider skips monorepo builds outside this root.
 
 The [Next.js CSP](https://nextjs.org/docs/app/guides/content-security-policy) uses a fresh nonce on dynamically rendered pages. The SVG uses presentation attributes. `NEXT_PUBLIC_SITE_URL` is optional site metadata. Never place a secret in a public environment variable.
 
