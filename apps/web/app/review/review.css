@@ -1,0 +1,38 @@
+.review { padding-top: 3.5rem; }
+.review h1 { margin-bottom: 2.5rem; font-size: clamp(2.3rem, 4.2vw, 4rem); }
+.review h2 { font-size: 2rem; margin-block: 1rem; }
+.review-panel, .visits { padding: clamp(1.1rem, 4vw, 2.5rem); border: 1px solid var(--line); background: white; border-radius: 16px; }
+.review-panel { max-width: 480px; }
+.review-panel .button { margin-top: 1.5rem; }
+.review input, .review select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  margin-top: .4rem;
+  padding: .75rem;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  background: white;
+  font-weight: 450;
+}
+.review label { display: block; font-weight: 650; margin-top: 1.25rem; min-width: 0; }
+.review summary { cursor: pointer; font-weight: 700; color: var(--teal); padding-block: .7rem; }
+.review button.outline { background: var(--soft); font-weight: 700; }
+.review code { user-select: all; }
+.review [role=alert] { margin-top: 1rem; color: #872914; }
+.review details { margin-block: .75rem; }
+.review-row { display: flex; gap: 1rem 1.6rem; flex-wrap: wrap; align-items: center; margin-block: 1.3rem; }
+.review-row label { flex: 1 1 330px; max-width: 540px; margin-top: 0; }
+.review-row label + button { align-self: flex-end; }
+.review .toggle { display: flex; align-items: center; gap: .8rem; cursor: pointer; font-weight: 500; }
+.review .toggle input { margin: 0; width: 20px; height: 20px; accent-color: var(--teal); }
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 1rem; margin-block: 1.3rem; }
+.comparison figcaption { font-weight: 700; margin-bottom: 6px; }
+.comparison div { position: relative; }
+.comparison img { width: 100%; display: block; }
+.comparison svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.review dt { font-weight: bold; margin-top: .8rem; }
+.review dd { white-space: pre-wrap; margin: 0; }
+.review ul { padding-left: 1.3rem; }
+.review .status { margin-top: 1.3rem; padding-top: 1.3rem; }

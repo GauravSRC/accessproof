@@ -20,7 +20,7 @@ The submission uses original vector illustrations made for AccessProof with [fig
 Use Python 3.11, desktop Microsoft Word and the fonts listed above. From the repository root in PowerShell, use an isolated environment. Rebuilding overwrites generated figures, DOCX and PDF. Close the exported files first and make text changes in the Markdown source.
 
 ```powershell
-py -3.11 -m venv "$env:TEMP\accessproof-proposal"
+python -m venv "$env:TEMP\accessproof-proposal"
 $python = "$env:TEMP\accessproof-proposal\Scripts\python.exe"
 & $python -m pip install -r tools/proposal/requirements.txt
 & $python tools/proposal/figures.py
