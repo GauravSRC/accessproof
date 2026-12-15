@@ -12,7 +12,8 @@ Assessed 15 December 2026. Clean main at 0f0a730 matched origin (https://github.
 | 7 | d66794f published and remote SHA verified. [Linux verification](https://github.com/GauravSRC/accessproof/actions/runs/49493699438) passed documents, four evaluation regressions, database, production browser and synthetic review checks |
 | 8 | 3d57be4 published and remote SHA verified. Native capture, review, optional sync, demo and CI. [Android 15](https://github.com/GauravSRC/accessproof/actions/runs/49494405301) passed JVM tests and six non-skipped device tests on a virtual phone |
 | 9 | 4c45f32 published and remote SHA verified. [First offline journey](https://github.com/GauravSRC/accessproof/actions/runs/49495487337) registered a checkpoint but timed out back at alignment before review. Six other tests passed. The exact interruption was not logged |
-| 10 | Use a deterministic camera source for repeat observations, capture prompt history and diagnostic events, retain production quality thresholds |
-| 11–15 | Final verification and handoff, with spare capacity for necessary corrections |
+| 10 | bdb8bf1 published and remote SHA verified. Fixed camera input, additional diagnostics, unchanged production quality thresholds. All [seven Android tests](https://github.com/GauravSRC/accessproof/actions/runs/49496659105) and the [web, database and document checks](https://github.com/GauravSRC/accessproof/actions/runs/49496659177) passed |
+| 11 | Final verification and deployment handoff. Published as the commit containing this ledger on main. See the [history](https://github.com/GauravSRC/accessproof/commits/main/) and [verification scope](DEPLOYMENT_STATUS.md) |
+| 12–15 | Unused correction capacity |
 
-Independent work may proceed in parallel. Publish the idea first. Do not gate local capture or the public pitch on a provider. Record unverified device and hosted checks separately from successful local checks.
+**11 total including both bootstrap commits.** Every new commit was pushed individually. No history rewrite or merge. The [remaining actions](MANUAL_STEPS.md) separate the competition form from optional services and physical-device checks.

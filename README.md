@@ -44,3 +44,5 @@ The test is whether combining repeat views, actionable retake guidance and short
 | [Optional team service](supabase/README.md) | In `supabase/tests` run `npm ci` then `npm test` for isolated PostgreSQL policies. The separate `/review` client requires a configured Supabase project and an authorised account. |
 
 Use [the three-minute demo](docs/DEMO_SCRIPT.md) to walk through a staged inspection. Keep field images, credentials and personal details out of the repository.
+
+[Verification results and limits](docs/DEPLOYMENT_STATUS.md) · [Build and deployment guide](docs/DEPLOYMENT_GUIDE.md) · [Remaining actions](docs/MANUAL_STEPS.md)

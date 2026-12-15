@@ -1,0 +1,75 @@
+# Build and deployment reference
+
+[Current status](DEPLOYMENT_STATUS.md) · [Remaining manual steps](MANUAL_STEPS.md)
+
+## Source and prerequisites
+
+The source is [GauravSRC/accessproof](https://github.com/GauravSRC/accessproof) on main. Keep the repository intact. Both downloads are copied from docs/ during the Next.js build. No Python service, paid AI API or backend is required for the public proposal or local inspection.
+
+The PowerShell commands below assume `C:\Users\HP\Desktop\accessproof`. Use Node 22.x (local 22.14.0), npm with the committed lockfiles, Python 3.11 and JDK 21. Public variables are configuration visible in downloaded code. Never place database passwords, server secret keys, service-role keys, tokens or signing credentials in a client or commit.
+
+## Public web app
+
+```powershell
+Set-Location C:\Users\HP\Desktop\accessproof
+Push-Location apps\web
+npm.cmd ci
+npm.cmd run typecheck
+npm.cmd run build
+npx.cmd playwright install chromium
+npm.cmd run test:browser
+npm.cmd run start
+```
+
+Open http://localhost:3000/ and /review. Stop the local server with Ctrl+C and use `Pop-Location` before running root commands. Test without a local environment file first. The public presentation includes an interactive, synthetic three-state illustration. No browser camera or model runs there.
+
+| Vercel project setting | Value |
+|---|---|
+| Repository / production branch | GauravSRC/accessproof / main |
+| Root Directory / framework | apps/web / Next.js |
+| Include source files outside of the Root Directory in the Build Step | Enabled, for the two proposal files |
+| Node / install / build | 22.x / npm ci / npm run build |
+| Output | Next.js default |
+| Required variables for public proposal | None |
+
+See [Vercel build configuration](https://vercel.com/docs/builds/configure-a-build) and [monorepo settings](https://vercel.com/docs/monorepos/monorepo-faq). The public package needs no separate static deployment. After a deployment, from repository root use `python tools/check_public.py --site $origin` with the real HTTPS production origin copied into `$origin`. This compares both anonymous downloads byte for byte with the local exports. For full public browser checks run the production test in apps/web with `$env:TEST_BASE_URL = $origin`, then remove that temporary process variable. The test detects whether the public site links to a configured review console. Use synthetic interception only with the separate local test build in the [web notes](../apps/web/README.md).
+
+## Optional team review
+
+The [migration and tests](../supabase/README.md) are designed for one fresh dedicated Supabase project. Use the single versioned SQL migration once. Its private helpers are outside the public API schema. Email/password login uses pre-created users and does not implement sign-up, OAuth, password recovery, magic links or redirects. The exact web route is `/review`. There is no callback path in either client.
+
+For local development, create **apps/web/.env.local** from [.env.example](../apps/web/.env.example) only if absent. Provide the public project URL and publishable key as a pair. Restart dev or rebuild production after changes. Use the same variables in the Vercel Production environment and redeploy to inline them. The site URL is the actual web origin.
+
+```dotenv
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+```
+
+### Native builds
+
+From repository root, point ANDROID_HOME to the SDK with platform 35, Build Tools 35.0.0 and platform-tools. This machine's local SDK was prepared in the following temporary directory. Keep an existing sdk.dir in local.properties if it points to an equivalent installation.
+
+```powershell
+$env:ANDROID_HOME = "$env:TEMP\accessproofAndroid\sdk"
+Push-Location apps\android
+.\gradlew.bat verifyModel assembleDebug testDebugUnitTest assembleDebugAndroidTest
+Pop-Location
+```
+
+Debug APK path is `apps/android/app/build/outputs/apk/debug/app-debug.apk`. This is a development package. Signing for store release is outside the pilot. See the [Android notes](../apps/android/README.md) for the runtime and coordinate model.
+
+For optional sync, add these two **public** values to **apps/android/local.properties**, preserving unrelated lines. Use the project origin without a path and a key starting with `sb_publishable_`. A new APK and install are necessary for changes.
+
+```properties
+ACCESSPROOF_SUPABASE_URL=
+ACCESSPROOF_SUPABASE_PUBLISHABLE_KEY=
+```
+
+From reviewed visit details the operator explicitly selects a workspace and logs in. The queue database stores project, user ID, workspace ID, visit ID and state. It stores no password or bearer token. Retry by reopening the same visit after restoring connectivity and signing in again. A queued or interrupted job cannot be transferred under another account. The interaction is foreground and user-initiated. There is no automatic background uploader.
+
+The app reserves the reviewed payload and two image slots, then verifies each private object by downloading it and matching its bytes before finalisation. Retries can reuse identical uploads. If a digest, owner or payload differs, investigate it instead of changing the bucket to public or overwriting an object. No privileged server key is required.
+
+## Rollback and verification
+
+Use the previous verified Vercel deployment if a new build fails. Preserve database contents and use forward migrations for schema fixes. Do not reapply the fresh migration or reset a live project. The [access tests](../supabase/tests/run.mjs) are isolated and need no connection. A clean SQL run is only the first check. Confirm private HTTP reads and anonymous denial with synthetic records before sharing any real evidence.

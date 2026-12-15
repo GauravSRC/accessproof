@@ -30,6 +30,8 @@ Accessed 15 December 2026. These are implementation documents, with limits on wh
 | [Database functions](https://supabase.com/docs/guides/database/functions) · Supabase · undated | Qualify relations and set an empty search path for narrowly granted definer functions. | Privileged functions require their own authorisation checks. |
 | [Standard uploads](https://supabase.com/docs/guides/storage/uploads/standard-uploads) and [downloads](https://supabase.com/docs/guides/storage/serving/downloads) · Supabase · undated | Use JPEG POST and authenticated downloads to verify retry contents. | Local RLS tests do not exercise HTTP object storage. |
 | [Password authentication](https://supabase.com/docs/guides/auth/passwords) and [sign out](https://supabase.com/docs/guides/auth/signout) · Supabase · undated | Sign in pre-created users and close the phone session with local scope. | Existing access tokens may remain valid until expiry. |
+| [Emulator command-line options](https://developer.android.com/studio/run/emulator-commandline) · Android Developers · undated | A fixed image file can supply the emulated back camera for a repeat-view test. | A static image cannot validate natural movement, lighting changes or gyroscope behaviour. |
+| [Android Emulator Runner](https://github.com/ReactiveCircus/android-emulator-runner) · ReactiveCircus and [hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) · GitHub · undated | Standard Ubuntu CI runners can run the Android tests with hardware virtualisation. | CI runtime is infrastructure timing. It cannot establish phone latency or energy use. |
 
 ## Testable contribution
 
