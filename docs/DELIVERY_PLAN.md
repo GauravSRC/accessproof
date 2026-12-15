@@ -10,8 +10,9 @@ Assessed 15 December 2026. Clean main at 0f0a730 matched origin (https://github.
 | 5 | 2eb9a59 published and remote SHA verified. Optional schema, grants, private bucket, retry and membership functions. Isolated PostgreSQL policy tests passed with simulated identity and storage catalogs |
 | 6 | 15d7b02 published and remote SHA verified. Next.js presentation and private review client. Passed type checks, build, downloads, six Chromium viewport widths, two axe scans and unconfigured review route |
 | 7 | d66794f published and remote SHA verified. [Linux verification](https://github.com/GauravSRC/accessproof/actions/runs/49493699438) passed documents, four evaluation regressions, database, production browser and synthetic review checks |
-| 8 | Native capture through durable review with optional sync, Android CI and demo script. Host CPU test checked label slots, anchors, neutral and public bicycle inputs |
-| 9–10 planned | Integration checks, any required fixes and final handoff |
+| 8 | 3d57be4 published and remote SHA verified. Native capture, review, optional sync, demo and CI. [Android 15](https://github.com/GauravSRC/accessproof/actions/runs/49494405301) passed JVM tests and six non-skipped device tests on a virtual phone |
+| 9 | Exercise the complete Android UI journey, including a five-frame scan, manual note and activity recreation with radios disabled on the CI emulator |
+| 10 planned | Final verification and handoff |
 | 11–15 | Spare capacity for integration and concrete corrections only |
 
 Independent work may proceed in parallel. Publish the idea first. Do not gate local capture or the public pitch on a provider. Record unverified device and hosted checks separately from successful local checks.

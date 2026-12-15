@@ -45,7 +45,11 @@ jobs:
           target: google_apis
           disable-animations: true
           working-directory: apps/android
-          script: ./gradlew --stacktrace connectedDebugAndroidTest
+          script: |
+            adb shell cmd connectivity airplane-mode enable
+            adb shell svc wifi disable
+            adb shell svc data disable
+            ./gradlew --stacktrace connectedDebugAndroidTest
       - name: Verify instrumentation coverage
         working-directory: apps/android
         run: |
@@ -57,7 +61,7 @@ jobs:
                   assert test.find("skipped") is None, test.attrib
                   tests.append(test.get("name"))
           print("Passed on the emulator:", tests)
-          assert len(set(tests)) >= 6
+          assert len(set(tests)) >= 7 and "registerScanReviewAndReopenInAirplaneMode" in tests
           PY
       - uses: actions/upload-artifact@v4
         if: always()

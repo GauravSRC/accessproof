@@ -13,7 +13,7 @@ Use JDK 17 or 21, Android SDK platform 35, Build Tools 35.0.0 and platform-tools
 
 The second command requires an authorised device or emulator. Linux CI uses `./gradlew`. The debug APK lands in `app/build/outputs/apk/debug/app-debug.apk`. The first build needs network access to the dependency repositories. The installed inspection app includes the model and CPU runtime.
 
-The [CI workflow](../../.github/workflows/android.yml) downloads the same checksum-pinned example used in the desktop test into the disposable runner's **instrumentation** assets. It exercises the detector on a positive input and checks overlap with a coarse reference box. The emulator camera check requires that fixture and an emulator fingerprint. These two checks are skipped on an ordinary local test run without the fixture. The application APK does not contain this photograph. A virtual camera cannot establish focus, blur or motion thresholds on a phone.
+The [CI workflow](../../.github/workflows/android.yml) downloads the same checksum-pinned example used in the desktop test into the disposable runner's **instrumentation** assets. It exercises the detector on a positive input and checks overlap with a coarse reference box. The camera rebind and full offline journey checks require that fixture and an emulator fingerprint. CI enables airplane mode and disables Wi-Fi and mobile data before running the tests. These three checks are skipped on an ordinary local test run without the fixture. The application APK does not contain this photograph. A virtual camera cannot establish focus, blur or motion thresholds on a phone.
 
 ## Local workflow
 
