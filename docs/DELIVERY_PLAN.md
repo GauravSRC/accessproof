@@ -6,8 +6,9 @@ Assessed 15 December 2026. Clean main at 0f0a730 matched origin (https://github.
 |---|---|
 | 1–2 | Existing bootstrap and deletion, both published |
 | 3 | 6bf4fa1 published and remote SHA verified. Research, scope, submission copy, decisions and ledger |
-| 4 | Proposal, editable figures, evaluation protocol and README. Check all 14 pages, 13 distinct links and 9 embedded diagrams. Exercise pilot and timing scripts on synthetic inputs |
-| 5–10 planned | Database policies and tests, Next.js public and review routes, native capture through durable review with optional sync, integration checks and handoff. Group tightly coupled components into working milestones |
+| 4 | 7d2de11 published and remote SHA verified. Proposal, editable figures, evaluation protocol and README. All 14 pages inspected, 13 distinct links and 9 embedded diagrams checked. Three Python tests passed |
+| 5 | Optional schema, grants, private bucket, retry and membership functions. Isolated PostgreSQL policy tests passed with simulated identity and storage catalogs. No hosted claim |
+| 6–10 planned | Next.js public and review routes, native capture through durable review with optional sync, integration checks and handoff. Group tightly coupled components into working milestones |
 | 11–15 | Spare capacity for integration and concrete corrections only |
 
 Independent work may proceed in parallel. Publish the idea first. Do not gate local capture or the public pitch on a provider. Record unverified device and hosted checks separately from successful local checks.
