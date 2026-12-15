@@ -1,0 +1,5 @@
+split,arm,checkpoint,session,clip,observable,usable,retakes,tp,fp,fn,duplicates,inspect_ms,review_ms
+development,photo,FAKE-1,S1,C1,1,1,0,0,0,0,0,12000,6300
+development,fixed,FAKE-1,S1,C1,1,1,0,1,2,0,1,14500,8000
+development,guided,FAKE-1,S1,C1,1,1,1,1,0,0,0,18000,6300
+development,guided,FAKE-1,S1,C2,0,0,2,0,0,0,0,17000,4500

@@ -39,3 +39,4 @@ field-data/
 *.jpeg
 .DS_Store
 Thumbs.db
+~$*

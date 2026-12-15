@@ -1,0 +1,36 @@
+# AccessProof
+
+**Offline AI for Repeatable Access Inspections**
+
+iQOO Builders Cup · India Edition · Open Innovation
+
+Team **outlier** · Gaurav Singh, lead · IIT (BHU) Varanasi
+
+[Read the proposal (PDF)](docs/AccessProof_Proposal.pdf) · [Editable Word document](docs/AccessProof_Proposal.docx) · [Read on GitHub](docs/IDEA.md) · [Round 1 copy](docs/ROUND1_SUBMISSION.md)
+
+![Illustration of the same approach on two visits, with a chair appearing in the inspection area](docs/assets/cover.png)
+
+*Illustrative checkpoint. All illustrations are synthetic. No field measurements or customer claims.*
+
+## Did the entrance change, or did the camera move?
+
+A facilities team checking a ramp after an event needs to see the same stretch of ground as the last shift. A photo of the doorway alone might miss a chair on the approach. AccessProof gives an operator a reference view and an inspection area to match on every visit.
+
+1. **Register** a checkpoint, photograph the reference and trace the area to inspect.
+2. **Revisit** with the reference overlay. Confirm the framing and follow specific prompts for motion, poor light or blur.
+3. **Review** chair and bicycle suggestions grouped within the scan. Correct mistakes or record an unsupported observation by hand.
+4. **Compare** timestamped images and decisions in local history. Share only selected records with a team workspace.
+
+| What the phone reports | What the operator does |
+|---|---|
+| Potential obstruction candidate | Check the image and confirm or correct the finding |
+| No supported object detected | Review the area for missed items and unsupported hazards |
+| Insufficient evidence | Capture again with better alignment, stability or lighting |
+
+An empty detection does **not** establish a clear route. This assistant cannot certify accessibility, infer physical clearance, guarantee usability, navigate for someone or replace a professional assessment.
+
+## What we aim to learn
+
+The test is whether combining repeat views, actionable retake guidance and short-term grouping improves the records another person can use. Compare ordinary photographs and a checklist, a fixed-rate detector and guided capture across **8 proposed checkpoints and 80 clips**. Measure review time, duplicate findings and phone resource use alongside detection quality. These are plans, not results.
+
+[Study design](docs/EVALUATION_PLAN.md) · [Prior work and source limits](docs/RESEARCH_LEDGER.md) · [Architecture](docs/ARCHITECTURE.md) · [Illustration sources](docs/ASSET_PROVENANCE.md) · [Delivery ledger](docs/DELIVERY_PLAN.md)

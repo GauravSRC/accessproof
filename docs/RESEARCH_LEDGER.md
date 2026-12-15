@@ -18,6 +18,19 @@ All links checked **15 December 2026**. Dates below are publication or page-upda
 | [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security) · Supabase · 7 Dec 2026 | Implementation documentation | Policies can scope rows to auth.uid(). Pair with explicit grants and constrained membership. | Test actual roles and attempts to change ownership. Privileged SQL alone is insufficient. |
 | [Control access to Storage files](https://supabase.com/docs/guides/storage/security/access-control) · Supabase · 9 Dec 2026 | Implementation documentation | Storage operations depend on policies on storage.objects. Authorise reads and insertions separately. | A database test cannot establish hosted MIME, size enforcement or byte integrity. |
 
+## Further implementation sources
+
+Accessed 15 December 2026. These are implementation documents, with limits on what they establish.
+
+| Source · organisation · date | Decision | Limit |
+|---|---|---|
+| [LiteRT for Android](https://developers.google.com/edge/litert/android) · Google AI Edge · version table | Use the CPU Interpreter API to control image scaling and decode the outputs directly. | The documented API alone does not validate the app’s decoder. |
+| [EfficientDet-Lite0 model card](https://huggingface.co/litert-community/MediaPipe-ObjectDetector-EfficientDet-Lite0) · LiteRT Community · undated | Model family is labelled Apache 2.0 and includes INT8. Retain attribution and licence. | Use the actual Android asset checksum and label file for identity and class indices. |
+| [Monorepo FAQ](https://vercel.com/docs/monorepos/monorepo-faq) · Vercel · 11 Aug 2026 and [Node versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions) · 27 Feb 2026 | Enable build access to sibling docs and select Node 22.x. | Hosted patch version and build output require deployment checks. |
+| [Database functions](https://supabase.com/docs/guides/database/functions) · Supabase · undated | Qualify relations and set an empty search path for narrowly granted definer functions. | Privileged functions require their own authorisation checks. |
+| [Standard uploads](https://supabase.com/docs/guides/storage/uploads/standard-uploads) and [downloads](https://supabase.com/docs/guides/storage/serving/downloads) · Supabase · undated | Use JPEG POST and authenticated downloads to verify retry contents. | Local RLS tests do not exercise HTTP object storage. |
+| [Password authentication](https://supabase.com/docs/guides/auth/passwords) and [sign out](https://supabase.com/docs/guides/auth/signout) · Supabase · undated | Sign in pre-created users and close the phone session with local scope. | Existing access tokens may remain valid until expiry. |
+
 ## Testable contribution
 
 Compare repeated visits to the same registered area. Ask whether guiding a retake before review, grouping only observations within one scan and persisting the operator’s decision together improve the fraction of comparable records, without unacceptable delay or thermal load. Neither guided photography, local detection nor before/after records alone establish novelty. The initial pilot cannot establish general applicability or willingness to pay.
