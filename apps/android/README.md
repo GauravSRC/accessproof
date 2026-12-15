@@ -17,6 +17,8 @@ The [CI workflow](../../.github/workflows/android.yml) downloads the same checks
 
 ## Local workflow
 
+The CI journey uses Android Emulator's [imagefile camera source](https://developer.android.com/studio/run/emulator-commandline) to keep the test scene stationary across the five-frame scan. The emulator still delivers frames through CameraX. Quality thresholds, gestures for the inspection area and detector processing are unchanged. The moving default emulator scene is a separate challenge for motion rejection.
+
 1. Register a named checkpoint and photograph a repeatable approach without bystanders. Tap 3–10 corners in order around a convex area occupying at least 2% of the image. Save it.
 2. Return to **Inspect again**. Reproduce the camera position, orientation and framing using the translucent reference. Confirm that the same ground region is outlined. Register a new reference if this cannot be done reliably.
 3. Select **View and region match · scan**. Keep the phone steady through five suitable inferences. Movement, blur or exposure problems cancel the window. Realign and restart when prompted.

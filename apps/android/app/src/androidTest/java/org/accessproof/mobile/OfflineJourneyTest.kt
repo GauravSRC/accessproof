@@ -42,17 +42,19 @@ class OfflineJourneyTest {
             fun until(step: String, ready: (List<View>) -> Boolean) {
                 val start = SystemClock.elapsedRealtime()
                 var last = ""
+                val prompts = linkedSetOf<String>()
                 while (SystemClock.elapsedRealtime() - start < 30000) {
                     var done = false
                     scenario.onActivity { activity ->
                         val tree = views(activity.window.decorView)
+                        tree.filterIsInstance<Feedback>().forEach { prompts.add(it.text.toString()) }
                         last = tree.filterIsInstance<TextView>().joinToString { it.text }
                         done = ready(tree)
                     }
                     if (done) return
                     SystemClock.sleep(100)
                 }
-                fail("Timeout at $step. Last screen: $last")
+                fail("Timeout at $step. Prompts: $prompts. Last screen: $last")
             }
             fun visible(label: String) = until(label) { tree ->
                 tree.filterIsInstance<TextView>().any { it.text.startsWith(label) }

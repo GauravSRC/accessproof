@@ -44,12 +44,13 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back imagefile:${{ github.workspace }}/apps/android/app/src/androidTest/assets/bicycle-example.jpg
           working-directory: apps/android
           script: |
             adb shell cmd connectivity airplane-mode enable
             adb shell svc wifi disable
             adb shell svc data disable
-            ./gradlew --stacktrace connectedDebugAndroidTest
+            ./gradlew --stacktrace connectedDebugAndroidTest || { adb logcat -d -v raw AccessProof:I '*:S' | grep -vE '"event":"(preview|frame)"' | tail -80 ; exit 1 ; }
       - name: Verify instrumentation coverage
         working-directory: apps/android
         run: |

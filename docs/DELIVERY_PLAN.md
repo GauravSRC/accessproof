@@ -11,8 +11,8 @@ Assessed 15 December 2026. Clean main at 0f0a730 matched origin (https://github.
 | 6 | 15d7b02 published and remote SHA verified. Next.js presentation and private review client. Passed type checks, build, downloads, six Chromium viewport widths, two axe scans and unconfigured review route |
 | 7 | d66794f published and remote SHA verified. [Linux verification](https://github.com/GauravSRC/accessproof/actions/runs/49493699438) passed documents, four evaluation regressions, database, production browser and synthetic review checks |
 | 8 | 3d57be4 published and remote SHA verified. Native capture, review, optional sync, demo and CI. [Android 15](https://github.com/GauravSRC/accessproof/actions/runs/49494405301) passed JVM tests and six non-skipped device tests on a virtual phone |
-| 9 | Exercise the complete Android UI journey, including a five-frame scan, manual note and activity recreation with radios disabled on the CI emulator |
-| 10 planned | Final verification and handoff |
-| 11–15 | Spare capacity for integration and concrete corrections only |
+| 9 | 4c45f32 published and remote SHA verified. [First offline journey](https://github.com/GauravSRC/accessproof/actions/runs/49495487337) registered a checkpoint but timed out back at alignment before review. Six other tests passed. The exact interruption was not logged |
+| 10 | Use a deterministic camera source for repeat observations, capture prompt history and diagnostic events, retain production quality thresholds |
+| 11–15 | Final verification and handoff, with spare capacity for necessary corrections |
 
 Independent work may proceed in parallel. Publish the idea first. Do not gate local capture or the public pitch on a provider. Record unverified device and hosted checks separately from successful local checks.
