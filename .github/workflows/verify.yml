@@ -1,0 +1,56 @@
+name: Verify AccessProof
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/web/**', 'docs/**', 'tools/**', 'fixtures/**', 'supabase/**', '.github/workflows/verify.yml']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  presentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check documents and evaluator
+        run: |
+          python -m pip install PyMuPDF==1.26.4
+          python tools/proposal/verify.py
+          python -m unittest discover -s tools -v
+      - name: PostgreSQL policy regressions
+        working-directory: supabase/tests
+        run: |
+          npm ci
+          npm test
+      - name: Build without cloud settings and exercise production UI
+        working-directory: apps/web
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+          npx playwright install --with-deps chromium
+          npm run test:browser
+      - name: Check review client with intercepted synthetic responses
+        working-directory: apps/web
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+          NEXT_PUBLIC_SUPABASE_URL: https://synthetic-test.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_synthetic
+          TEST_MOCK_REVIEW: '1'
+        run: |
+          npm run build
+          npm run test:browser

@@ -1,10 +1,14 @@
 import unittest
 import csv
 from pathlib import Path
-from evaluate import pilot, summarize, stats
+from evaluate import load_trace, pilot, summarize, stats
 
 
 class Evaluation(unittest.TestCase):
+    def test_logcat_buffer_markers(self):
+        rows = ["--------- beginning of main", '{"session":"a","event":"start","tNs":10}']
+        self.assertEqual(load_trace(rows)["a"]["counts"]["feedback"], 0)
+
     def test_retake_resets_window_but_counts_the_failed_attempt(self):
         trace = [
             dict(event="begin", tNs=10),

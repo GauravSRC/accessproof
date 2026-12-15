@@ -8,8 +8,9 @@ Assessed 15 December 2026. Clean main at 0f0a730 matched origin (https://github.
 | 3 | 6bf4fa1 published and remote SHA verified. Research, scope, submission copy, decisions and ledger |
 | 4 | 7d2de11 published and remote SHA verified. Proposal, editable figures, evaluation protocol and README. All 14 pages inspected, 13 distinct links and 9 embedded diagrams checked. Three Python tests passed |
 | 5 | 2eb9a59 published and remote SHA verified. Optional schema, grants, private bucket, retry and membership functions. Isolated PostgreSQL policy tests passed with simulated identity and storage catalogs |
-| 6 | Next.js public presentation and private review client. Pass type checks, build, anonymous proposal downloads, six Chromium viewport widths, two axe scans and unconfigured review route |
-| 7–10 planned | Native capture through durable review with optional sync, integration checks and handoff. Group tightly coupled components into working milestones |
+| 6 | 15d7b02 published and remote SHA verified. Next.js presentation and private review client. Passed type checks, build, downloads, six Chromium viewport widths, two axe scans and unconfigured review route |
+| 7 | Automate document, database, production browser and synthetic review checks. Four local evaluation regressions passed including Android logcat buffer markers |
+| 8–10 planned | Native capture through durable review with optional sync, Android CI, integration checks and handoff |
 | 11–15 | Spare capacity for integration and concrete corrections only |
 
 Independent work may proceed in parallel. Publish the idea first. Do not gate local capture or the public pitch on a provider. Record unverified device and hosted checks separately from successful local checks.

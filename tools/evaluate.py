@@ -21,7 +21,7 @@ def stats(sample):
 def load_trace(lines):
     sessions = defaultdict(list)
     for line in lines:
-        if line.strip():
+        if line.strip() and not line.lstrip().startswith("---------"):
             row = json.loads(line[line.index("{"):])
             sessions[row["session"]].append(row)
     if not sessions:
