@@ -23,7 +23,7 @@ npm.cmd run test:browser
 npm.cmd run start
 ```
 
-Open http://localhost:3000/ and /review. Stop the local server with Ctrl+C and use `Pop-Location` before running root commands. Test without a local environment file first. The public presentation includes an interactive, synthetic three-state illustration. No browser camera or model runs there.
+Open http://localhost:3000/ and /review. Stop the local server with Ctrl+C and use `Pop-Location` before running root commands. CI tests a fresh checkout with no local configuration. Keep the pilot machine's existing settings intact. The public presentation includes an interactive, synthetic three-state illustration. No browser camera or model runs there.
 
 | Vercel project setting | Value |
 |---|---|
@@ -37,6 +37,14 @@ Open http://localhost:3000/ and /review. Stop the local server with Ctrl+C and u
 See [Vercel build configuration](https://vercel.com/docs/builds/configure-a-build) and [monorepo settings](https://vercel.com/docs/monorepos/monorepo-faq). The public package needs no separate static deployment. After a deployment, from repository root use `python tools/check_public.py --site $origin` with the real HTTPS production origin copied into `$origin`. This compares both anonymous downloads byte for byte with the local exports. For full public browser checks run the production test in apps/web with `$env:TEST_BASE_URL = $origin`, then remove that temporary process variable. The test detects whether the public site links to a configured review console. Use synthetic interception only with the separate local test build in the [web notes](../apps/web/README.md).
 
 ## Optional team review
+
+The current project is already configured. **Do not reapply migration 202612150001.** Its version is recorded in the hosted migration history. Use a new version for any schema change. [Verified results](DEPLOYMENT_STATUS.md#hosted-review-test) cover two ordinary accounts on the live site. Use the [restore procedure](FREE_TIER.md) if the Free project pauses.
+
+| Configuration location | Current values |
+|---|---|
+| `apps/web/.env.local` and Vercel → accessproof → Settings → Environment Variables → Production | `NEXT_PUBLIC_SITE_URL` is https://accessproof-dun.vercel.app. `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are the project origin and publishable key. |
+| Supabase → Authentication | Site URL matches the production homepage. Password login is enabled for existing users. Signup is off and email confirmation is on. |
+| `apps/android/local.properties` | `ACCESSPROOF_SUPABASE_URL` and `ACCESSPROOF_SUPABASE_PUBLISHABLE_KEY` match the web project. Keep `sdk.dir` and other local settings intact. |
 
 The [migration and tests](../supabase/README.md) are designed for one fresh dedicated Supabase project. Use the single versioned SQL migration once. Its private helpers are outside the public API schema. Email/password login uses pre-created users and does not implement sign-up, OAuth, password recovery, magic links or redirects. The exact web route is `/review`. There is no callback path in either client.
 

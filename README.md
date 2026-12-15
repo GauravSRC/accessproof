@@ -43,7 +43,7 @@ The test is whether combining repeat views, actionable retake guidance and short
 |---|---|
 | [Native Android](apps/android/README.md) | In `apps/android` with JDK 21 and Android SDK 35 run `.\gradlew.bat assembleDebug testDebugUnitTest`. The app packages EfficientDet-Lite0 INT8 and LiteRT for CPU inference. The debug APK is in `app/build/outputs/apk/debug/`. |
 | [Public site](apps/web/README.md) | In `apps/web` with Node 22 run `npm ci` then `npm run dev`. Open [localhost:3000](http://localhost:3000/). The illustrated walkthrough and downloads work without credentials. |
-| [Optional team service](supabase/README.md) | In `supabase/tests` run `npm ci` then `npm test` for isolated PostgreSQL policies. The separate `/review` client requires a configured Supabase project and an authorised account. |
+| [Optional team service](supabase/README.md) | [Team review](https://accessproof-dun.vercel.app/review) is live on Vercel Hobby with Supabase Free. Sign in with a pre-created pilot account. A two-account hosted test passed with synthetic JPEGs. Physical Android upload remains untested. In `supabase/tests` run `npm ci` then `npm test` for isolated PostgreSQL policies. |
 
 Use [the three-minute demo](docs/DEMO_SCRIPT.md) to walk through a staged inspection. Keep field images, credentials and personal details out of the repository.
 

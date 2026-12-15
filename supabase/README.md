@@ -1,5 +1,7 @@
 # Optional review service
 
+The [live console](https://accessproof-dun.vercel.app/review) uses the existing AccessProof project on Supabase Free. Version `202612150001` ran once against an empty application schema. It is [recorded as applied](https://supabase.com/docs/reference/cli/supabase-migration-repair) in the hosted migration history. Use a new forward migration for any changes. The [hosted review test](../docs/DEPLOYMENT_STATUS.md#hosted-review-test) covered Auth, PostgREST, Storage and the deployed UI with synthetic data.
+
 Verify the parent organisation is on [Supabase Free](../docs/FREE_TIER.md) before provisioning. Check for an existing AccessProof project, migration history, tables, functions and storage policies first. Use the [single initial migration](migrations/202612150001_accessproof.sql) once on a fresh dedicated project. Preserve live data and use forward migrations for changes. The phone works offline with both cloud settings absent.
 
 Set the Auth Site URL to https://accessproof-dun.vercel.app. Use pre-created, confirmed email/password accounts. Keep public signup off and email confirmation enabled. No callback path is needed. The isolated regression test and audit query below do not write remote data. The optional hosted smoke test does create synthetic data.

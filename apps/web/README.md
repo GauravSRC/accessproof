@@ -29,7 +29,7 @@ The [Next.js CSP](https://nextjs.org/docs/app/guides/content-security-policy) us
 
 ## Optional team console
 
-Configure a Supabase project using the repository migrations. Set the HTTPS project URL and `sb_publishable_` client key from Supabase in `.env.local` using [.env.example](.env.example) or the corresponding Vercel project environment. Rebuild after changes. Only `/review` needs this configuration. With no configuration it explains why team review is unavailable.
+The [live console](https://accessproof-dun.vercel.app/review) uses the existing Supabase Free pilot. The initial migration has already been applied. Sign in with an authorised pilot account. For another checkout set the HTTPS project URL and `sb_publishable_` client key from Supabase in `.env.local` using [.env.example](.env.example). Keep Vercel Production in sync and rebuild after changes. Only `/review` needs this configuration. With no configuration it explains why team review is unavailable.
 
 The console uses [password authentication](https://supabase.com/docs/reference/javascript/auth-signinwithpassword) for existing users. There is no callback route. Sessions stay in tab memory. Reload clears the browser state. Use **Sign out** before leaving to request server-side revocation of this session. The project URL is the only extra production connection origin allowed on `/review`.
 

@@ -259,7 +259,7 @@ async function run() {
   await expectDenial(await request("/rest/v1/inspections?select=id&id=eq." + id,
     null, undefined, [401, 403], true));
   check(!pageErrors);
-  console.log("PASS: both deployed comparisons decoded, invited member read only, sign-out cleared private UI");
+  console.log("PASS: both deployed comparisons decoded, member access preserved authorship, sign-out cleared private UI");
 }
 
 try {

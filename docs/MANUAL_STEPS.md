@@ -1,6 +1,6 @@
 # Remaining actions · 15 December 2026
 
-The public idea link and both proposal files have already been checked anonymously. **Only step 1 is needed for Round 1.** Do not wait for a cloud deployment or the phone trial. Steps 2–4 verify the physical prototype. Steps 5–8 cover the optional hosted service. Run PowerShell commands from `C:\Users\HP\Desktop\accessproof` unless noted. Keep credentials local and private.
+The public idea link and both proposal files have already been checked anonymously. **Only step 1 is needed for Round 1.** The public site and private team service are deployed. Steps 2–5 cover the remaining physical checks. Run PowerShell commands from `C:\Users\HP\Desktop\accessproof` unless noted. Keep credentials local and private.
 
 ## 1 · Submit the idea personally
 
@@ -48,38 +48,17 @@ New-Item -ItemType Directory -Force field-data | Out-Null
 python tools\evaluate.py trace field-data\trace.jsonl
 ```
 
-Review trace coverage, unpaired frames, clock support, memory and thermal samples. Independently time first defective frame to first correct prompt and actual rendered feedback. Use [the protocol](EVALUATION_PLAN.md) for denominators, target comparisons and the later 80-clip study. Disable USB debugging after testing.
+Review trace coverage, unpaired frames, clock support, memory and thermal samples. Independently time first defective frame to first correct prompt and actual rendered feedback. Use [the protocol](EVALUATION_PLAN.md) for denominators, target comparisons and the later 80-clip study. Keep USB debugging enabled only during device testing.
 
-## 5 · Optional private review service
+## 5 · Verify phone upload and recovery
 
-Check the organisation in [Supabase Dashboard](https://supabase.com/dashboard) → Billing → Subscription Plan. Continue only on **Free**, with an available project slot and no trial or payment. Check for an existing AccessProof project first. For a new project, use the name `accessproof` and save the database password privately in a password manager. Stop here if setup is being handled through the authenticated CLI.
+The current Windows debug APK includes the pilot configuration. Reuse the installation from step 3. [Team review](https://accessproof-dun.vercel.app/review) requires an authorised pilot login. Use synthetic evidence only. The existing automated test workspace already includes both accounts, so use a **new workspace** for this trial.
 
-For manual setup, inspect existing schema objects and migration history first. Only on a fresh project run [the initial migration](../supabase/migrations/202612150001_accessproof.sql) **once** in SQL Editor. Do not also run a CLI migration on the same database. Run the [read-only checks](../supabase/README.md) and confirm seven RLS-enabled tables and the private JPEG-only bucket. Enable email/password and retain email confirmation. Turn off public signup. In Authentication → Users create separate confirmed owner and outsider accounts with private passwords. The clients only sign in existing accounts. No email callback, OAuth redirect or deep link is implemented.
-
-In Project Settings → API Keys obtain the **publishable** key starting with `sb_publishable_`. Obtain the HTTPS project URL from Connect. Both are public client settings. Keep elevated keys out of both client configurations.
-
-## 6 · Optional web configuration
-
-For hosted review, set Vercel → Settings → Environment Variables → Production. Set **NEXT_PUBLIC_SITE_URL** to the production origin, **NEXT_PUBLIC_SUPABASE_URL** to the project URL and **NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY** to the publishable key. Redeploy. In Supabase Authentication → URL Configuration use the actual site origin as Site URL. No extra redirect URLs are used. For local-only review, copy apps/web/.env.example to **apps/web/.env.local** if absent, retain http://localhost:3000 as site origin, add the same two Supabase values and restart or rebuild per [deployment guide](DEPLOYMENT_GUIDE.md). Never overwrite unrelated local settings.
-
-Open **/review**, sign in as the owner, create a workspace and copy its UUID for the phone. Only add authorised members by their Supabase user UUID. Keep the outsider uninvited.
-
-## 7 · Optional Android upload
-
-In **apps/android/local.properties** preserve existing lines. Set `ACCESSPROOF_SUPABASE_URL` to the same HTTPS project origin and `ACCESSPROOF_SUPABASE_PUBLISHABLE_KEY` to the same publishable key, one key=value per line. Reconnect debugging, use the PowerShell variables from step 2, then rebuild and update the test installation.
-
-```powershell
-Push-Location apps\android
-.\gradlew.bat assembleDebug
-Pop-Location
-& $adb install -r .\apps\android\app\build\outputs\apk\debug\app-debug.apk
-```
-
-1. Restore connectivity. Sign in to [team review](https://accessproof-dun.vercel.app/review) and create a dedicated staged workspace. Copy its UUID. Keep the outsider uninvited.
-2. On the phone, open a saved, reviewed visit with staged images. Choose **Team review · optional**, enter the workspace UUID and sign in as the authorised pilot.
+1. Restore connectivity and sign in to the live console as the owner. Create a workspace, copy its UUID and keep the second account uninvited.
+2. On the phone, open a staged, reviewed visit. Choose **Team review · optional**, enter that workspace UUID and sign in as the owner.
 3. Check the destination. Explicitly authorise both photos and the record. Wait for **Synchronised**.
-4. In the live console choose **Refresh**. Select the same checkpoint and capture time. Compare both images, inspection area, operator notes and machine state with the phone. Check the local visit is still available offline.
+4. On the web, choose **Refresh**. Select the same checkpoint and capture time. Compare both images, area, operator notes and machine state with the phone. Verify that the visit is still available offline.
+5. With a second staged visit, interrupt connectivity after reservation if practical. Check that the unfinished visit stays out of the completed list. Restore connectivity and verify that a different account cannot resume the transfer.
+6. Retry the original visit with the original account and workspace. Verify one completed visit with two images. Sign out on the web and check that the comparison disappears. Disable USB debugging.
 
-## 8 · Verify hosted isolation before using real records
-
-Use only staged images. Interrupt a second transfer after reservation. The incomplete record must stay out of the completed review list. Retry from the same phone under a different identity and verify refusal. Retry with the original identity and verify one inspection with two images. Confirm the uninvited account cannot see the workspace or retrieve a private object. From Supabase Storage copy an object **path**, never a signed URL. Open the project origin plus `/storage/v1/object/public/inspection-evidence/` and that path in a private window. No image should be served. Confirm member access only after an owner grant, then sign out and check that records disappear. Review storage retention, deletion, offboarding, consent and access logs before any field trial.
+No user needs to create another cloud project or reapply the migration. If the Free project pauses, follow the [restore steps](FREE_TIER.md). Before any field use, review consent, retention, deletion, offboarding and access logs.
