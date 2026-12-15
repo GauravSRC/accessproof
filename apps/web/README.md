@@ -50,3 +50,15 @@ npm.cmd run test:browser
 ```
 
 Close the synthetic shell and rebuild with the intended deployment settings before serving the website.
+
+### Supervised hosted check
+
+From the repository root on Windows, run the following only against a dedicated AccessProof pilot project. Set all three public values in `apps/web/.env.local` to match the live deployment first. Provide two different confirmed email/password accounts in the local prompts. Keep both accounts separate from personal or provider logins.
+
+```powershell
+.\tools\hosted_smoke.ps1 -Origin https://accessproof-dun.vercel.app -WriteSynthetic
+```
+
+This opt-in test creates one fresh synthetic workspace through the live web console. It reserves a reviewed visit, interrupts the two-file upload, exercises denials with an uninvited account, retries with the original identity and checks the authorised comparison. It grants the second account access to **only this new workspace**, then checks member reads, immutable ownership and local sign-out. It leaves the workspace and two tiny test JPEGs in place. Each new run creates another isolated workspace. Do not add personal evidence to any test workspace.
+
+The script uses ordinary Auth sessions and the publishable key. It does not need a server secret, capture screenshots or run during CI. A failed run can leave a pending reservation. See [the catalog audit](../../supabase/tests/hosted-audit.sql) for the independent metadata check.

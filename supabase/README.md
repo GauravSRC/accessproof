@@ -1,6 +1,8 @@
 # Optional review service
 
-Use the [single initial migration](migrations/202612150001_accessproof.sql) once on a fresh Supabase project. No second setup file is needed. The app works with an empty schema configuration on the phone. No remote database is modified by the tests below.
+Verify the parent organisation is on [Supabase Free](../docs/FREE_TIER.md) before provisioning. Check for an existing AccessProof project, migration history, tables, functions and storage policies first. Use the [single initial migration](migrations/202612150001_accessproof.sql) once on a fresh dedicated project. Preserve live data and use forward migrations for changes. The phone works offline with both cloud settings absent.
+
+Set the Auth Site URL to https://accessproof-dun.vercel.app. Use pre-created, confirmed email/password accounts. Keep public signup off and email confirmation enabled. No callback path is needed. The isolated regression test and audit query below do not write remote data. The optional hosted smoke test does create synthetic data.
 
 ## Trust and data flow
 
@@ -16,6 +18,8 @@ This is a pilot for trusted reviewers. Keep a dedicated project with no overlapp
 Run `npm ci` followed by `npm test` in `supabase/tests`. Node runs PostgreSQL in memory via PGlite, creates minimal auth and storage tables and maps session claims to user IDs, then applies the real migration. The test changes roles and attempts prohibited operations as anonymous, member and two tenant owners. It exercises the database engine, constraints, grants and RLS, without GoTrue, PostgREST or Storage HTTP. The stub grants broad table access to Storage so a passing denial must survive RLS. Never run the harness against hosted data.
 
 ## Read-only hosted checks
+
+Run [hosted-audit.sql](tests/hosted-audit.sql) in the project's SQL Editor after applying the migration. It returns aggregate counts only. Expect 7 RLS tables, 4 authenticated RPCs, a private JPEG-only 6 MiB bucket, 2 scoped object policies and no other object policies in a fresh dedicated project. After [the hosted smoke test](../apps/web/README.md#supervised-hosted-check), check that the staged visit count increased by one and no completed fixture has missing or mismatched file metadata. The query checks the real `storage.objects.metadata` fields `mimetype` and `size` against the reservation. It also counts numeric size fields to distinguish numbers from numeric strings. Local fixtures verify the query syntax and expected calculations independently.
 
 In SQL Editor, verify seven tables with row security, one private JPEG bucket and only the two scoped select/insert policies for this bucket. Inspect other policies for conflicts. Privileged results do not establish user isolation.
 

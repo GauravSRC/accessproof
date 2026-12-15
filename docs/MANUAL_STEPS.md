@@ -19,16 +19,17 @@ $adb = "$env:ANDROID_HOME\platform-tools\adb.exe"
 
 Expect one authorised row marked **device**. If the temporary SDK has been removed, use Android Studio → SDK Manager to install API 35, Android SDK Build-Tools 35.0.0 and Android SDK Platform-Tools. Substitute the displayed SDK Location for ANDROID_HOME and set $adb again. Update only the `sdk.dir` line in apps/android/local.properties to that path using forward slashes before rebuilding. No account key belongs in the SDK settings.
 
-## 3 · Test a fresh offline install
+## 3 · Install safely and test offline
 
-Use a test handset or clean profile where AccessProof has never run. Avoid overwriting field records. Turn on airplane mode, turn Wi-Fi off and keep USB connected. The default debug APK needs no cloud settings.
+For a first-install test, use a test handset or profile where AccessProof has never run. For an existing installation, record the number of saved visits and use the update command below. Stop on a signature conflict or downgrade error. Never uninstall, clear app data or delete history to make installation succeed. Turn on airplane mode, turn Wi-Fi off and keep USB connected. The offline inspection workflow needs no sign-in.
 
 ```powershell
-& $adb install .\apps\android\app\build\outputs\apk\debug\app-debug.apk
+& $adb install -r .\apps\android\app\build\outputs\apk\debug\app-debug.apk
+if ($LASTEXITCODE) { throw 'Installation failed. Preserve the existing app and its data.' }
 & $adb shell am start -n org.accessproof.mobile/.MainActivity
 ```
 
-Expect **Success** and the Checkpoints screen. Verify camera denial and recovery through system Settings, then grant access. In an authorised empty test area, register a checkpoint, capture a lit reference, tap 3–10 ordered corners of a convex area and save. Inspect again. Move the camera, darken the scene and briefly lose focus. Confirm specific guidance, then realign and confirm the region. Rotate and background the phone during a scan. Returning must not apply stale boxes or automatically save.
+Expect **Success** and the Checkpoints screen. After an update, verify existing visits and images first. Verify camera denial and recovery through system Settings, then grant access. In an authorised empty test area, register a checkpoint, capture a lit reference, tap 3–10 ordered corners of a convex area and save. Inspect again. Move the camera, darken the scene and briefly lose focus. Confirm specific guidance, then realign and confirm the region. Rotate and background the phone during a scan. Returning must not apply stale boxes or automatically save.
 
 Run visits with a staged chair, bicycle, empty observable area and unsupported item. Check that any boxes align with the saved photograph. Log misses honestly. Review each result, correct or add a note, discard one scan and save two others. Force-stop only after saving, relaunch and compare timestamps, photos, polygon, machine state and operator decision in history. The discarded scan should be absent. Do not obstruct an active route.
 
@@ -51,7 +52,9 @@ Review trace coverage, unpaired frames, clock support, memory and thermal sample
 
 ## 5 · Optional private review service
 
-The public site is already deployed. In Supabase Dashboard create a dedicated empty project within an approved free plan. Keep the generated database password in a password manager. Never put it in the app. In SQL Editor run [the initial migration](../supabase/migrations/202612150001_accessproof.sql) **once**. Do not also run a CLI migration on the same database. Run the [read-only checks](../supabase/README.md) and confirm seven RLS-enabled tables and the private JPEG-only bucket. In Authentication → Providers enable email/password. In Authentication → Users create confirmed pilot users with private passwords. Use separate owner and outsider accounts. The clients only sign in existing accounts. No email callback, OAuth redirect or deep link is implemented.
+Check the organisation in [Supabase Dashboard](https://supabase.com/dashboard) → Billing → Subscription Plan. Continue only on **Free**, with an available project slot and no trial or payment. Check for an existing AccessProof project first. For a new project, use the name `accessproof` and save the database password privately in a password manager. Stop here if setup is being handled through the authenticated CLI.
+
+For manual setup, inspect existing schema objects and migration history first. Only on a fresh project run [the initial migration](../supabase/migrations/202612150001_accessproof.sql) **once** in SQL Editor. Do not also run a CLI migration on the same database. Run the [read-only checks](../supabase/README.md) and confirm seven RLS-enabled tables and the private JPEG-only bucket. Enable email/password and retain email confirmation. Turn off public signup. In Authentication → Users create separate confirmed owner and outsider accounts with private passwords. The clients only sign in existing accounts. No email callback, OAuth redirect or deep link is implemented.
 
 In Project Settings → API Keys obtain the **publishable** key starting with `sb_publishable_`. Obtain the HTTPS project URL from Connect. Both are public client settings. Keep elevated keys out of both client configurations.
 
@@ -72,7 +75,10 @@ Pop-Location
 & $adb install -r .\apps\android\app\build\outputs\apk\debug\app-debug.apk
 ```
 
-Restore connectivity. On a staged reviewed visit choose **Team review · optional**, enter the workspace UUID and sign in with the owner account. Authorise both photos and the record. Verify **Synchronised** and the reference, visit, operator notes and machine state at /review.
+1. Restore connectivity. Sign in to [team review](https://accessproof-dun.vercel.app/review) and create a dedicated staged workspace. Copy its UUID. Keep the outsider uninvited.
+2. On the phone, open a saved, reviewed visit with staged images. Choose **Team review · optional**, enter the workspace UUID and sign in as the authorised pilot.
+3. Check the destination. Explicitly authorise both photos and the record. Wait for **Synchronised**.
+4. In the live console choose **Refresh**. Select the same checkpoint and capture time. Compare both images, inspection area, operator notes and machine state with the phone. Check the local visit is still available offline.
 
 ## 8 · Verify hosted isolation before using real records
 

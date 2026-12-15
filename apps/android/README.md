@@ -13,6 +13,12 @@ Use JDK 17 or 21, Android SDK platform 35, Build Tools 35.0.0 and platform-tools
 
 The second command requires an authorised device or emulator. Linux CI uses `./gradlew`. The debug APK lands in `app/build/outputs/apk/debug/app-debug.apk`. The first build needs network access to the dependency repositories. The installed inspection app includes the model and CPU runtime.
 
+### Optional hosted review
+
+For an upload-enabled build, preserve `sdk.dir` and all other settings in `apps/android/local.properties`. Add only `ACCESSPROOF_SUPABASE_URL` and `ACCESSPROOF_SUPABASE_PUBLISHABLE_KEY` for the dedicated project as described in the [deployment guide](../../docs/DEPLOYMENT_GUIDE.md#native-builds). Rebuild and use `adb install -r` with the same signing key. If the installation fails, preserve the existing app and its data.
+
+The workspace UUID comes from [team review](https://accessproof-dun.vercel.app/review) after sign-in. An operator must choose a reviewed visit and explicitly authorise upload. Use the original account, workspace and visit to retry. A successful HTTP smoke test cannot verify phone camera, local persistence or network transitions. See the [handset checklist](../../docs/MANUAL_STEPS.md) and [observed results](../../docs/DEPLOYMENT_STATUS.md).
+
 The [CI workflow](../../.github/workflows/android.yml) downloads the same checksum-pinned example used in the desktop test into the disposable runner's **instrumentation** assets. It exercises the detector on a positive input and checks overlap with a coarse reference box. The camera rebind and full offline journey checks require that fixture and an emulator fingerprint. CI enables airplane mode and disables Wi-Fi and mobile data before running the tests. These three checks are skipped on an ordinary local test run without the fixture. The application APK does not contain this photograph. A virtual camera cannot establish focus, blur or motion thresholds on a phone.
 
 ## Local workflow

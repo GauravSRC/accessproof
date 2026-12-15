@@ -40,6 +40,8 @@ See [Vercel build configuration](https://vercel.com/docs/builds/configure-a-buil
 
 The [migration and tests](../supabase/README.md) are designed for one fresh dedicated Supabase project. Use the single versioned SQL migration once. Its private helpers are outside the public API schema. Email/password login uses pre-created users and does not implement sign-up, OAuth, password recovery, magic links or redirects. The exact web route is `/review`. There is no callback path in either client.
 
+Check the [organisation plan and limits](FREE_TIER.md) before provisioning. Inspect the project and its migration history before applying SQL. Keep public signup disabled and email confirmation enabled. Use https://accessproof-dun.vercel.app as the Supabase Auth Site URL and as `NEXT_PUBLIC_SITE_URL` in Vercel → accessproof → Settings → Environment Variables → Production. The localhost example below is for local development.
+
 For local development, create **apps/web/.env.local** from [.env.example](../apps/web/.env.example) only if absent. Provide the public project URL and publishable key as a pair. Restart dev or rebuild production after changes. Use the same variables in the Vercel Production environment and redeploy to inline them. The site URL is the actual web origin.
 
 ```dotenv
@@ -74,4 +76,6 @@ The app reserves the reviewed payload and two image slots, then verifies each pr
 
 ## Rollback and verification
 
-Use the previous verified Vercel deployment if a new build fails. Preserve database contents and use forward migrations for schema fixes. Do not reapply the fresh migration or reset a live project. The [access tests](../supabase/tests/run.mjs) are isolated and need no connection. A clean SQL run is only the first check. Confirm private HTTP reads and anonymous denial with synthetic records before sharing any real evidence.
+Use the previous verified Vercel deployment if a new build fails. Preserve database contents and use forward migrations for schema fixes. Do not reapply the fresh migration or reset a live project. The [access tests](../supabase/tests/run.mjs) are isolated and need no connection.
+
+Once the local settings match Production, run the [catalog audit](../supabase/tests/hosted-audit.sql) before and after the [supervised hosted check](../apps/web/README.md#supervised-hosted-check). The test signs in two ordinary accounts, writes two small synthetic JPEGs and grants the second account access only to the new test workspace. Keep this separate from CI and from any workspace containing real evidence. See [verification status](DEPLOYMENT_STATUS.md) for actual results.

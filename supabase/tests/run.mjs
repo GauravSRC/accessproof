@@ -47,7 +47,8 @@ const a = await scalar("select create_workspace('A')")
 await query('select add_member($1,$2)',a,carol)
 const payload = {id,checkpoint_id:cp,created_by:alice,name:'Synthetic',polygon:[[0,0],[0,1],[1,1]],
   reference_sha256:'a'.repeat(64),visit_sha256:'b'.repeat(64),visit_bytes:42,reference_bytes:42,
-  captured_ms:1700000000000,state:'CANDIDATE',model:'fixture',findings:[{label:'chair'}],decision:'CORRECT',notes:'fixture'}
+  captured_ms:1700000000000,state:'CANDIDATE',model:'synthetic-test-only',config:'synthetic',
+  findings:[{label:'chair'}],decision:'CORRECT',notes:'fixture'}
 await denied(() => reserve(a,{...payload,created_by:bob}), /identity/)
 await denied(() => reserve(a,{...payload,visit_bytes:6291457}), /check constraint/)
 assert.equal(await count('checkpoints'),0)
@@ -101,5 +102,17 @@ assert.equal(await count('storage.objects'),0)
 await denied(() => query("select create_workspace('X')"))
 await denied(() => query('select * from evidence'))
 await denied(() => upload(path+'visit.jpg'))
+await db.exec('reset role')
+const [audit] = await query(readFileSync('hosted-audit.sql', 'utf8'))
+assert.equal(Number(audit.rls_tables), 7)
+assert.equal(Number(audit.authenticated_rpcs), 4)
+assert.equal(audit.private_jpeg_6mib, true)
+assert.equal(audit.object_rls, true)
+assert.equal(Number(audit.scoped_object_policies), 2)
+assert.equal(Number(audit.other_object_policies), 0)
+assert.equal(Number(audit.verified_staged_visits), 1)
+assert.equal(Number(audit.invalid_staged_visits), 0)
+assert.equal(Number(audit.pending_staged_visits), 0)
+assert.equal(Number(audit.numeric_size_fields), 2)
 await db.close()
 console.log('PASS: grants, RLS, two tenants, membership, owner binding, references, immutable retries, partial uploads, private object access, anonymous denial')

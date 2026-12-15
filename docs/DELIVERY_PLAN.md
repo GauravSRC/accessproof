@@ -14,7 +14,8 @@ Assessed 15 December 2026. Clean main at 0f0a730 matched origin (https://github.
 | 9 | 4c45f32 published and remote SHA verified. [First offline journey](https://github.com/GauravSRC/accessproof/actions/runs/49495487337) registered a checkpoint but timed out back at alignment before review. Six other tests passed. The exact interruption was not logged |
 | 10 | bdb8bf1 published and remote SHA verified. Fixed camera input, additional diagnostics, unchanged production quality thresholds. All [seven Android tests](https://github.com/GauravSRC/accessproof/actions/runs/49496659105) and the [web, database and document checks](https://github.com/GauravSRC/accessproof/actions/runs/49496659177) passed |
 | 11 | 6bb2777 published and verified. Initial handoff, device and provider instructions |
-| 12 | Published website on Vercel Hobby. Verified anonymous production downloads, responsive browser checks and review route before adding the live link |
-| 13–15 | Reserved for hosted integration, corrections and handoff |
+| 12 | 5f0361b published and remote SHA verified. Verified the Vercel Hobby site, anonymous production downloads, responsive browser checks and review route before adding the live link. [Verification passed](https://github.com/GauravSRC/accessproof/actions/runs/49507936013) |
+| 13 | Added an opt-in two-account smoke test, metadata audit and handset update steps. Rehearsed the browser workflow with simulated HTTP and tested the audit on local PostgreSQL fixtures |
+| 14–15 | Reserved for hosted results, corrections and handoff |
 
-**12 total including both bootstrap commits.** Each new commit is pushed individually. No history rewrite or merge. The [remaining actions](MANUAL_STEPS.md) separate the competition form from optional services and physical-device checks.
+**13 total including both bootstrap commits.** Each new commit is pushed individually. No history rewrite or merge. The [remaining actions](MANUAL_STEPS.md) separate the competition form from optional services and physical-device checks.
