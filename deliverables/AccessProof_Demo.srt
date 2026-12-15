@@ -1,0 +1,267 @@
+1
+00:00:00,450 --> 00:00:05,251
+A chair appears near the library ramp after
+a campus event.
+
+2
+00:00:05,361 --> 00:00:08,385
+Was it there yesterday, just outside the
+photograph?
+
+3
+00:00:08,495 --> 00:00:13,621
+That small uncertainty can send a
+facilities team back across campus.
+
+4
+00:00:13,731 --> 00:00:17,324
+AccessProof helps the next person repeat
+the inspection.
+
+5
+00:00:18,284 --> 00:00:22,377
+This is our public website. The ramp is an
+illustration.
+
+6
+00:00:22,487 --> 00:00:26,591
+Start with the reference. Notice the
+doorway and the two rails.
+
+7
+00:00:26,701 --> 00:00:30,457
+Select Chair. The box marks something a
+person should check.
+
+8
+00:00:30,567 --> 00:00:34,926
+Select Low light. The new instruction is to
+take another picture.
+
+9
+00:00:35,036 --> 00:00:39,303
+The website shows the choices. The Android
+phone runs the detector.
+
+10
+00:00:40,263 --> 00:00:45,296
+On the first visit, an operator names the
+checkpoint and takes a reference photo.
+
+11
+00:00:45,406 --> 00:00:48,918
+They tap corners around the part of the
+approach that matters.
+
+12
+00:00:49,028 --> 00:00:52,099
+The outline tells the next shift where to
+look.
+
+13
+00:00:52,209 --> 00:00:55,744
+It cannot tell us how much space a
+wheelchair needs.
+
+14
+00:00:56,704 --> 00:01:00,924
+On a return visit, the saved view appears
+over the camera preview.
+
+15
+00:01:01,034 --> 00:01:05,197
+Line up the doorway, check the rails and
+confirm the marked area.
+
+16
+00:01:05,307 --> 00:01:08,436
+The operator decides whether the views
+match.
+
+17
+00:01:08,545 --> 00:01:12,777
+Two steady pictures can still show
+different stretches of pavement.
+
+18
+00:01:13,737 --> 00:01:17,215
+The phone checks brightness, sharpness and
+movement.
+
+19
+00:01:17,325 --> 00:01:22,381
+If the view is too dark, adding light is
+more useful than an empty result.
+
+20
+00:01:22,491 --> 00:01:27,907
+If the phone moves during a scan, the
+operator realigns and starts again.
+
+21
+00:01:28,017 --> 00:01:30,670
+These checks need testing in real lighting.
+
+22
+00:01:31,630 --> 00:01:34,573
+The phone carries its own compact vision
+model.
+
+23
+00:01:34,683 --> 00:01:38,950
+It looks for two kinds of objects, chairs
+and bicycles.
+
+24
+00:01:39,060 --> 00:01:41,863
+Only one model call runs at a time.
+
+25
+00:01:41,973 --> 00:01:44,871
+The app spaces the selected camera frames
+at
+
+26
+00:01:44,871 --> 00:01:47,587
+least a hundred and eighty milliseconds
+apart.
+
+27
+00:01:47,697 --> 00:01:52,196
+That interval is a scheduling rule, not a
+measured response time.
+
+28
+00:01:53,156 --> 00:01:56,099
+A scan uses five suitable views.
+
+29
+00:01:56,209 --> 00:02:00,243
+The app groups repeated sightings of the
+same kind of object.
+
+30
+00:02:00,353 --> 00:02:04,341
+It keeps the picture with the most
+candidates in the marked area.
+
+31
+00:02:04,451 --> 00:02:07,696
+A brief sighting in another frame can be
+lost.
+
+32
+00:02:08,656 --> 00:02:10,915
+Now the operator checks the picture.
+
+33
+00:02:11,024 --> 00:02:16,255
+A chair might be beside the ramp, even if
+its box overlaps the outline.
+
+34
+00:02:16,365 --> 00:02:20,132
+And a carton could matter even though the
+model ignores it.
+
+35
+00:02:20,242 --> 00:02:24,846
+The operator can correct a suggestion or
+write a manual note.
+
+36
+00:02:25,806 --> 00:02:30,293
+The phone saves the photos, time and review
+on the device.
+
+37
+00:02:30,403 --> 00:02:35,447
+The original machine observation stays
+separate from the human decision.
+
+38
+00:02:35,557 --> 00:02:39,569
+A later shift can reopen the visit and
+compare it with the reference.
+
+39
+00:02:39,679 --> 00:02:41,960
+This part works without an account.
+
+40
+00:02:42,920 --> 00:02:48,208
+For a team review, the operator chooses a
+workspace and signs in.
+
+41
+00:02:48,318 --> 00:02:52,132
+They explicitly approve sharing both images
+and the record.
+
+42
+00:02:52,242 --> 00:02:55,186
+An interrupted upload stays incomplete.
+
+43
+00:02:55,296 --> 00:02:59,249
+The original account can retry without
+creating another visit.
+
+44
+00:03:00,209 --> 00:03:06,751
+We tested the live review service with two
+accounts and two synthetic images.
+
+45
+00:03:06,861 --> 00:03:09,955
+An uninvited user could not retrieve the
+evidence.
+
+46
+00:03:10,065 --> 00:03:14,877
+After an owner granted access, both images
+opened for the new member.
+
+47
+00:03:14,987 --> 00:03:19,347
+A separate Android emulator test exercised
+the offline journey.
+
+48
+00:03:20,307 --> 00:03:22,902
+The next step is a physical phone trial.
+
+49
+00:03:23,012 --> 00:03:26,234
+We propose eighty clips across eight
+checkpoints.
+
+50
+00:03:26,344 --> 00:03:29,049
+Can an independent reviewer judge the same
+
+51
+00:03:29,049 --> 00:03:31,934
+area more often than with ordinary photos?
+
+52
+00:03:32,044 --> 00:03:37,855
+We also need to measure retakes, review
+time, heat and battery use.
+
+53
+00:03:38,815 --> 00:03:41,212
+Try all three views on the website.
+
+54
+00:03:41,322 --> 00:03:46,796
+The project repository includes the design,
+test records and study plan.
+
+55
+00:03:46,906 --> 00:03:49,861
+AccessProof helps people compare evidence.
+
+56
+00:03:49,971 --> 00:03:52,415
+A person still has to check the route.

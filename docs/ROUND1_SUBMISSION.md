@@ -1,4 +1,4 @@
-# Round 1 · copy for Reskilll
+# Round 1 · Project summary
 
 **Team** outlier · **Lead** Gaurav Singh, IIT (BHU) Varanasi · **Track** Open Innovation
 
@@ -26,4 +26,4 @@ https://github.com/GauravSRC/accessproof
 
 https://accessproof-dun.vercel.app
 
-This anonymous presentation includes a synthetic walkthrough and downloadable proposal. The separate [team review](https://accessproof-dun.vercel.app/review) requires a pilot login. Use the homepage for judges and keep pilot credentials private. The Android application runs the detector. Submit by **15 December 2026, 23:59 IST** via [Reskilll](https://iqoobuilderscup.reskilll.com/). The team submits the form.
+The public presentation includes the synthetic walkthrough and proposal downloads. The [team console](https://accessproof-dun.vercel.app/review) requires an authorised account. The detector runs on Android.

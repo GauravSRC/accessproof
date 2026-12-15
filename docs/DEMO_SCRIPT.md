@@ -1,4 +1,6 @@
-# Three-minute phone demonstration
+# Three-minute phone demonstration protocol
+
+This is a protocol for a supervised Android demonstration. The separate [narrated concept walkthrough](../deliverables/AccessProof_Storyboard.md) uses the public website and diagrams.
 
 Use a permitted staged scene with no people or private information. Keep active routes open. The native app protects the screen against recording. Show the handset directly or use an external camera with permission. Label the web walkthrough as an illustration if shown.
 
@@ -12,4 +14,4 @@ Use a permitted staged scene with no people or private information. Keep active 
 | 2:20–2:45 | Reopen the app and compare the reference and visits. | The operator decision and automatic state are separate. Evidence persists locally. |
 | 2:45–3:00 | Show the study plan or an actual labelled trace. | We will compare usable records and review time against a checklist and a fixed detector. Any measurements must name the build, handset and sample. |
 
-If the optional service is configured, use a separate session to demonstrate a consented upload and private team review. Do not display sign-in details, live project configuration or real evidence to a public audience. If camera access fails, demonstrate saved synthetic test records or the labelled web illustration and disclose the failure.
+For the optional service, use a separate session to demonstrate a consented upload and private team review. Do not display sign-in details, live project configuration or real evidence to a public audience. If camera access fails, demonstrate saved synthetic test records or the labelled web illustration and disclose the failure.

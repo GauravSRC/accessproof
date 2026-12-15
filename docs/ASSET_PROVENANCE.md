@@ -1,5 +1,15 @@
 # Illustration and document sources
 
+## Technical report, decks and film
+
+The [presentation media](presentation/media) include public browser captures taken on 15 December 2026 at [AccessProof](https://accessproof-dun.vercel.app). The homepage, Reference, Chair and Low light controls, and their scene-only views show [original web illustrations](../apps/web/app/scene.tsx). The [web notes](../apps/web/README.md) credit the site fonts and icons. No authenticated page, native screenshot, handset photograph or real inspection was used.
+
+The architecture, pipeline, frame-selection, retry and study-allocation diagrams come from editable PowerPoint shapes in [decks.py](../tools/submission/decks.py). The data boundary diagram comes from [data.mjs](../tools/submission/data.mjs). The example frame counts are illustrative. The study allocation is proposed. The report uses original text, with the references given in its final section.
+
+The [narration](../deliverables/AccessProof_Narration.md) is original. The video uses the local [Piper](https://github.com/OHF-Voice/piper1-gpl) synthesiser and the [LJ Speech medium voice](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD) trained on the [public-domain LJ Speech dataset](https://keithito.com/LJ-Speech-Dataset/). No voice model, raw video, soundtrack or font file is redistributed in the repository. See [reproduction and checks](../tools/submission/README.md).
+
+## Original proposal
+
 The submission uses original vector illustrations made for AccessProof with [figures.py](../tools/proposal/figures.py). The script draws shapes, labels and charts directly in SVG, then renders PNGs at double resolution. The SVGs use presentation attributes with no inline styles, external resources or scripts. Arial, Calibri and Georgia come from the local Windows and Office installation. No standalone fonts, campus photographs, third-party icons, competition logos or device images are distributed.
 
 | Files in [assets](assets) · SVG and PNG | Content and origin |

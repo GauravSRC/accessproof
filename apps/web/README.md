@@ -27,6 +27,10 @@ The [live presentation](https://accessproof-dun.vercel.app) and [review route](h
 
 The [Next.js CSP](https://nextjs.org/docs/app/guides/content-security-policy) uses a fresh nonce on dynamically rendered pages. The SVG uses presentation attributes. `NEXT_PUBLIC_SITE_URL` is optional site metadata. Never place a secret in a public environment variable.
 
+### Public captures
+
+The [presentation sources](../../tools/submission/README.md) use a fresh, anonymous Playwright context to capture the three illustrated states on the public homepage. No authenticated console view is included. The presentations and technical report live in the repository. The prebuild step continues to publish only the two original proposal exports.
+
 ## Optional team console
 
 The [live console](https://accessproof-dun.vercel.app/review) uses the existing Supabase Free pilot. The initial migration has already been applied. Sign in with an authorised pilot account. For another checkout set the HTTPS project URL and `sb_publishable_` client key from Supabase in `.env.local` using [.env.example](.env.example). Keep Vercel Production in sync and rebuild after changes. Only `/review` needs this configuration. With no configuration it explains why team review is unavailable.

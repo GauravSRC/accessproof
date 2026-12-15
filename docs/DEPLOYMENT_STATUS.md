@@ -2,9 +2,9 @@
 
 ## Available now
 
-- [Public repository](https://github.com/GauravSRC/accessproof) on main. Anonymous requests to the README and [PDF](https://raw.githubusercontent.com/GauravSRC/accessproof/main/docs/AccessProof_Proposal.pdf) and [DOCX](https://raw.githubusercontent.com/GauravSRC/accessproof/main/docs/AccessProof_Proposal.docx) downloads succeeded. Both responses matched the local originals byte for byte. The [competition copy](ROUND1_SUBMISSION.md) is ready for the team. No submission was made.
+- [Public repository](https://github.com/GauravSRC/accessproof) on main. Anonymous requests to the README and [PDF](https://raw.githubusercontent.com/GauravSRC/accessproof/main/docs/AccessProof_Proposal.pdf) and [DOCX](https://raw.githubusercontent.com/GauravSRC/accessproof/main/docs/AccessProof_Proposal.docx) downloads succeeded. Both responses matched the local originals byte for byte. The [competition copy](ROUND1_SUBMISSION.md) is ready for the team.
 - [Presentation](https://accessproof-dun.vercel.app) and [team review](https://accessproof-dun.vercel.app/review) are live on **Vercel Hobby**. Verified the owner team via the authenticated API, the GitHub connection to main, build settings, production alias and all three Production variables. Public access and downloads passed before and after enabling review.
-- **Supabase Free** is confirmed by the organisation dashboard. The CLI matched the organisation and the healthy AccessProof project in London. The initial schema ran once. The site URL matches the production homepage. Public signup is off and email confirmation is on. See [free limits](FREE_TIER.md), [deployment guide](DEPLOYMENT_GUIDE.md) and [remaining actions](MANUAL_STEPS.md).
+- **Supabase Free** is confirmed by the organisation dashboard. The CLI matched the organisation and the healthy AccessProof project in London. The initial schema ran once. The site URL matches the production homepage. Public signup is off and email confirmation is on. See [free limits](FREE_TIER.md), [deployment guide](DEPLOYMENT_GUIDE.md) and [handset validation](MANUAL_STEPS.md).
 - The Windows debug APK at `apps/android/app/build/outputs/apk/debug/app-debug.apk` includes the public project settings and the offline model. It is intentionally untracked. The application ID is `org.accessproof.mobile`. No physical handset was available.
 
 ## Hosted review test
@@ -33,6 +33,13 @@ The interruption was staged between HTTP uploads. Only the browser and HTTP clie
 | Android JVM | Nine tests passed locally on Windows with the pilot configuration, no skips or failures. Geometry, polygon overlap, decoder, grouping, evidence transitions, quality and queue recovery including identity changes. Debug and instrumentation APK tasks completed | Robolectric exercises the outbox without a live account |
 | Android 15 emulator | [Seven instrumented tests passed](https://github.com/GauravSRC/accessproof/actions/runs/49511198869), none skipped. Launch, CameraX frame delivery across close/rebind, rotation, LiteRT neutral and positive bicycle inputs, durable Room history, missing and interrupted files, and offline UI journey | Virtual camera and one pinned example cannot establish field accuracy, responsiveness or thermal performance |
 | Evaluation | Four Python tests cover split leakage, unobservable labels, incompatible clocks, incomplete sessions, separate window timing and logcat handling | Synthetic input only |
+
+## Verification history
+
+- **Initial build** · The proposal, web presentation and local policy tests passed the [Linux verification run](https://github.com/GauravSRC/accessproof/actions/runs/49493699438). The [initial Android run](https://github.com/GauravSRC/accessproof/actions/runs/49494405301) covered six emulator tests.
+- **Offline journey** · The [fixed-camera run](https://github.com/GauravSRC/accessproof/actions/runs/49496659105) added the seventh passing test after the alignment timeout described below. The quality thresholds stayed unchanged.
+- **Public deployment** · The [Hobby site checks](https://github.com/GauravSRC/accessproof/actions/runs/49507936013) were followed by the hosted review test, the configured Android build and [web and database regression checks](https://github.com/GauravSRC/accessproof/actions/runs/49515696520).
+- **Presentation package** · The [technical report](AccessProof_Technical_Report.pdf) and [two presentations](presentation) are separate from the original proposal. The [walkthrough storyboard](../deliverables/AccessProof_Storyboard.md) identifies public web footage and illustrations. No native screen recording or field footage is included.
 
 ## What the emulator demonstrated
 

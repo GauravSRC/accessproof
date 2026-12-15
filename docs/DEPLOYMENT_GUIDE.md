@@ -1,19 +1,18 @@
 # Build and deployment reference
 
-[Current status](DEPLOYMENT_STATUS.md) · [Remaining manual steps](MANUAL_STEPS.md)
+[Current status](DEPLOYMENT_STATUS.md) · [Handset validation](MANUAL_STEPS.md)
 
 ## Source and prerequisites
 
 The source is [GauravSRC/accessproof](https://github.com/GauravSRC/accessproof) on main. Keep the repository intact. Both downloads are copied from docs/ during the Next.js build. No Python service, paid AI API or backend is required for the public proposal or local inspection.
 
-The PowerShell commands below assume `C:\Users\HP\Desktop\accessproof`. Use Node 22.x (local 22.14.0), npm with the committed lockfiles, Python 3.11 and JDK 21. Public variables are configuration visible in downloaded code. Never place database passwords, server secret keys, service-role keys, tokens or signing credentials in a client or commit.
+Run PowerShell from the repository root unless a command changes directory. Use Node 22.x (local 22.14.0), npm with the committed lockfiles, Python 3.11 and JDK 21. Public variables are configuration visible in downloaded code. Never place database passwords, server secret keys, service-role keys, tokens or signing credentials in a client or commit.
 
 ## Public web app
 
 The existing [Vercel Hobby site](https://accessproof-dun.vercel.app) is connected to main. Use that project for subsequent deployments. The public site and [review console](https://accessproof-dun.vercel.app/review) share the same origin. Do not create a second project. See [free service limits](FREE_TIER.md).
 
 ```powershell
-Set-Location C:\Users\HP\Desktop\accessproof
 Push-Location apps\web
 npm.cmd ci
 npm.cmd run typecheck
@@ -23,7 +22,7 @@ npm.cmd run test:browser
 npm.cmd run start
 ```
 
-Open http://localhost:3000/ and /review. Stop the local server with Ctrl+C and use `Pop-Location` before running root commands. CI tests a fresh checkout with no local configuration. Keep the pilot machine's existing settings intact. The public presentation includes an interactive, synthetic three-state illustration. No browser camera or model runs there.
+Open http://localhost:3000/ and /review. Stop the local server with Ctrl+C and use `Pop-Location` before running root commands. CI tests a fresh checkout with no local configuration. The public presentation includes an interactive, synthetic three-state illustration. No browser camera or model runs there.
 
 | Vercel project setting | Value |
 |---|---|
@@ -46,9 +45,9 @@ The current project is already configured. **Do not reapply migration 2026121500
 | Supabase → Authentication | Site URL matches the production homepage. Password login is enabled for existing users. Signup is off and email confirmation is on. |
 | `apps/android/local.properties` | `ACCESSPROOF_SUPABASE_URL` and `ACCESSPROOF_SUPABASE_PUBLISHABLE_KEY` match the web project. Keep `sdk.dir` and other local settings intact. |
 
-The [migration and tests](../supabase/README.md) are designed for one fresh dedicated Supabase project. Use the single versioned SQL migration once. Its private helpers are outside the public API schema. Email/password login uses pre-created users and does not implement sign-up, OAuth, password recovery, magic links or redirects. The exact web route is `/review`. There is no callback path in either client.
+The [database contract and tests](../supabase/README.md) explain the existing pilot schema. Its private helpers are outside the public API schema. Email/password login uses pre-created users and does not implement sign-up, OAuth, password recovery, magic links or redirects. The exact web route is `/review`. There is no callback path in either client.
 
-Check the [organisation plan and limits](FREE_TIER.md) before provisioning. Inspect the project and its migration history before applying SQL. Keep public signup disabled and email confirmation enabled. Use https://accessproof-dun.vercel.app as the Supabase Auth Site URL and as `NEXT_PUBLIC_SITE_URL` in Vercel → accessproof → Settings → Environment Variables → Production. The localhost example below is for local development.
+The settings below are for local development. Consult the [organisation plan and limits](FREE_TIER.md) before changing hosted resources.
 
 For local development, create **apps/web/.env.local** from [.env.example](../apps/web/.env.example) only if absent. Provide the public project URL and publishable key as a pair. Restart dev or rebuild production after changes. Use the same variables in the Vercel Production environment and redeploy to inline them. The site URL is the actual web origin.
 
@@ -60,10 +59,9 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 
 ### Native builds
 
-From repository root, point ANDROID_HOME to the SDK with platform 35, Build Tools 35.0.0 and platform-tools. This machine's local SDK was prepared in the following temporary directory. Keep an existing sdk.dir in local.properties if it points to an equivalent installation.
+Install platform 35, Build Tools 35.0.0 and platform-tools using Android Studio. Set `ANDROID_HOME` to its SDK Location or use `sdk.dir` in the ignored `apps/android/local.properties`. Preserve existing values.
 
 ```powershell
-$env:ANDROID_HOME = "$env:TEMP\accessproofAndroid\sdk"
 Push-Location apps\android
 .\gradlew.bat verifyModel assembleDebug testDebugUnitTest assembleDebugAndroidTest
 Pop-Location
